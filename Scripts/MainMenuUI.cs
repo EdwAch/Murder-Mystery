@@ -36,7 +36,7 @@ public partial class MainMenuUI : MarginContainer{
 
 	private void SettingsButtonPressed() {
 		UI.Instance.ShowMainMenu(false);
-		UI.Instance.ShowSettingsMenu(true);
+		UI.Instance.ShowSettingsMenu(true, "Main_Menu");
 	}
 
 	private void QuitButtonPressed() {

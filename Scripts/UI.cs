@@ -1,11 +1,13 @@
 using Godot;
 using System;
+using System.Threading.Tasks.Dataflow;
 
 public partial class UI : CanvasLayer {
 	public static UI Instance { get; private set; }
 	[Signal] 
 	public delegate void GamePausedEventHandler(bool isPaused);
 	[Export] private Button _continueButton;
+	[Export] private Button _settingsButton;
 	[Export] private Button _mainMenuButton;
 	[Export] private Button _quitButton;
 	[Export] private MarginContainer _mainMenu;
@@ -21,6 +23,7 @@ public partial class UI : CanvasLayer {
 	public override void _Ready() {
 		Instance = this;
 		_continueButton.Pressed += ContinueButtonPressed;
+		_settingsButton.Pressed += SettingsButtonPressed;
 		_mainMenuButton.Pressed += MainMenuButtonPressed;
 		_quitButton.Pressed += QuitButtonPressed;
 		HidePauseMenu();
@@ -60,6 +63,10 @@ public partial class UI : CanvasLayer {
 		GetTree().Paused = true;
 	}
 
+	public void SecretShowPauseMenu() {
+		_pauseMenu.Show();
+	}
+
 	public void HidePauseMenu() {
 		_pauseMenu.Hide();
 		_pauseMenuShown = false;
@@ -90,9 +97,15 @@ public partial class UI : CanvasLayer {
 		_interactableMessage.Visible = false;
 	}
 
-	public void ShowSettingsMenu(bool value) {
+	public void ShowSettingsMenu(bool value, string str) {
 		_settingsMenu.Visible = value;
-		
+		if (str == "") {
+			return;
+		} else if (str == "Main_Menu") {
+			SettingsMenu.Instance.SetSettingsMenuPredecessorInt(0);
+		} else if (str == "Pause_Menu") {
+			SettingsMenu.Instance.SetSettingsMenuPredecessorInt(1);
+		}
 	}
 	
 	private void ContinueButtonPressed() {
@@ -108,6 +121,12 @@ public partial class UI : CanvasLayer {
 			PlayerController.Instance.ChangeMouseCapturing(false);
 		}
 	}
+
+	private void SettingsButtonPressed() {
+		_pauseMenu.Hide();
+		ShowSettingsMenu(true, "Pause_Menu");
+	}
+
 	private void MainMenuButtonPressed() {
 		_wasAwaitingInteraction = false;
 		_inMainMenu = true;

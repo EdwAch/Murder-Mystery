@@ -18,10 +18,11 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=997312398 node_paths=PackedStringArray("_continueButton", "_mainMenuButton", "_quitButton", "_mainMenu", "_pauseMenu", "_loadingScreen", "_interactableMessage", "_NPCInteraction", "_settingsMenu")]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=997312398 node_paths=PackedStringArray("_continueButton", "_settingsButton", "_mainMenuButton", "_quitButton", "_mainMenu", "_pauseMenu", "_loadingScreen", "_interactableMessage", "_NPCInteraction", "_settingsMenu")]
 process_mode = 3
 script = ExtResource("1_jxero")
 _continueButton = NodePath("PauseMenu/Panel/MarginContainer2/ContinueButton")
+_settingsButton = NodePath("PauseMenu/Panel/MarginContainer4/SettingsButton")
 _mainMenuButton = NodePath("PauseMenu/Panel/MarginContainer/MainMenuButton")
 _quitButton = NodePath("PauseMenu/Panel/MarginContainer3/QuitButton")
 _mainMenu = NodePath("MainMenuUI")
@@ -147,14 +148,32 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 100
-theme_override_constants/margin_top = 200
+theme_override_constants/margin_top = 100
 theme_override_constants/margin_right = 100
-theme_override_constants/margin_bottom = 500
+theme_override_constants/margin_bottom = 625
 
 [node name="ContinueButton" type="Button" parent="CanvasLayer/PauseMenu/Panel/MarginContainer2" unique_id=303953833]
 layout_mode = 2
 theme_override_font_sizes/font_size = 64
 text = "Continue"
+
+[node name="MarginContainer4" type="MarginContainer" parent="CanvasLayer/PauseMenu/Panel" unique_id=1509507918]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 275
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 450
+
+[node name="SettingsButton" type="Button" parent="CanvasLayer/PauseMenu/Panel/MarginContainer4" unique_id=93756459]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Settings"
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/PauseMenu/Panel" unique_id=628615798]
 layout_mode = 1
@@ -165,9 +184,9 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 100
-theme_override_constants/margin_top = 400
+theme_override_constants/margin_top = 450
 theme_override_constants/margin_right = 100
-theme_override_constants/margin_bottom = 300
+theme_override_constants/margin_bottom = 275
 
 [node name="MainMenuButton" type="Button" parent="CanvasLayer/PauseMenu/Panel/MarginContainer" unique_id=338427534]
 layout_mode = 2
@@ -183,7 +202,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 100
-theme_override_constants/margin_top = 600
+theme_override_constants/margin_top = 625
 theme_override_constants/margin_right = 100
 theme_override_constants/margin_bottom = 100
 
@@ -260,6 +279,7 @@ bbcode_enabled = true
 text = "[b]Loading.."
 horizontal_alignment = 1
 vertical_alignment = 1
+resize_font_to_fit = true
 
 [node name="InteractableMessage" type="MarginContainer" parent="CanvasLayer" unique_id=828834852 node_paths=PackedStringArray("_text")]
 visible = false

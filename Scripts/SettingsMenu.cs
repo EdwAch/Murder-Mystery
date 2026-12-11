@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Threading.Tasks.Dataflow;
 
 public partial class SettingsMenu : MarginContainer {
 	public static SettingsMenu Instance { get; private set; }
@@ -15,6 +16,8 @@ public partial class SettingsMenu : MarginContainer {
 	[Export] private Button _inputOkButton;
 	[Export] private RichTextLabel _confirmationText;
 	private string[] _confirmationType = {"Default", "Change"};
+	private string[] _settingsMenuPredecessor = {"Main_Menu", "Pause_Menu"};
+	private int _settingsMenuPredecessorInt;
 	private bool _returnValuesToDefault = false;
 	private const float BaseSensitivity = 0.003f;
 	private float _newSensitivity;
@@ -30,6 +33,10 @@ public partial class SettingsMenu : MarginContainer {
 		_confirmationNoButton.Pressed += ConfirmationNoButtonPressed;
 		_confirmationReturnButton.Pressed += ConfirmationReturnButtonPressed;
 		_inputOkButton.Pressed += InputOkButtonPressed;
+	}
+
+	public void SetSettingsMenuPredecessorInt(int value) {
+		_settingsMenuPredecessorInt = value;
 	}
 
 	private void OnSensitivitySliderValueChanged(double value) {
@@ -60,9 +67,13 @@ public partial class SettingsMenu : MarginContainer {
 		} else if (_settingsChanged) {
 			ShowConfirmationPopup(true, _confirmationType[1]);
 		} else {
-			UI.Instance.ShowSettingsMenu(false);
-			UI.Instance.ShowMainMenu(true);
-			UI.Instance.ChangeMainMenuBool(true);
+			UI.Instance.ShowSettingsMenu(false, "");
+			if (_settingsMenuPredecessorInt == 0) {
+				UI.Instance.ShowMainMenu(true);
+				UI.Instance.ChangeMainMenuBool(true);
+			} else if (_settingsMenuPredecessorInt == 1) {
+				UI.Instance.SecretShowPauseMenu();
+			}
 		}
 	}
 
@@ -81,9 +92,14 @@ public partial class SettingsMenu : MarginContainer {
 			UpdateSettings();
 		}
 		ShowConfirmationPopup(false, _confirmationType[1]);
-		UI.Instance.ShowSettingsMenu(false);
-		UI.Instance.ShowMainMenu(true);
-		UI.Instance.ChangeMainMenuBool(true);
+		UI.Instance.ShowSettingsMenu(false, "");
+		if (_settingsMenuPredecessorInt == 0) {
+			UI.Instance.ShowMainMenu(true);
+			UI.Instance.ChangeMainMenuBool(true);
+		} else if (_settingsMenuPredecessorInt == 1) {
+			UI.Instance.SecretShowPauseMenu();
+		}
+		
 	}
 	
 	private void ConfirmationNoButtonPressed() {
@@ -91,9 +107,13 @@ public partial class SettingsMenu : MarginContainer {
 			ReturnValuesToDefault();
 		}
 		ShowConfirmationPopup(false, _confirmationType[1]);
-		UI.Instance.ShowSettingsMenu(false);
-		UI.Instance.ShowMainMenu(true);
-		UI.Instance.ChangeMainMenuBool(true);
+		UI.Instance.ShowSettingsMenu(false, "");
+		if (_settingsMenuPredecessorInt == 0) {
+			UI.Instance.ShowMainMenu(true);
+			UI.Instance.ChangeMainMenuBool(true);
+		} else if (_settingsMenuPredecessorInt == 1) {
+			UI.Instance.SecretShowPauseMenu();
+		}
 	}
 
 	private void ConfirmationReturnButtonPressed() {
