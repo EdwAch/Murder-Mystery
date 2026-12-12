@@ -20,6 +20,7 @@ public partial class UI : CanvasLayer {
 	private bool _inNPCInteraction = false;
 	private bool _pauseMenuShown = false;
 	private bool _inMainMenu = true;
+	private bool _inSettingsMenu = false;
 	public override void _Ready() {
 		Instance = this;
 		_continueButton.Pressed += ContinueButtonPressed;
@@ -32,11 +33,13 @@ public partial class UI : CanvasLayer {
 	}
 
     public override void _Process(double delta) {
-        if (!_inMainMenu && Input.IsActionJustPressed("Escape")) {
-			if (_pauseMenuShown) {
-				HidePauseMenu(); 
+		if (Input.IsActionJustPressed("Escape")) {
+			if (_inSettingsMenu) {
+				SettingsMenu.Instance.EmulateBackButtonPressed();
+			} else if (_pauseMenuShown) {
+				HidePauseMenu();
 				ContinueButtonPressed();
-			} else {
+			} else if (!_inMainMenu) {
 				ShowPauseMenu();
 				PlayerController.Instance.ChangeMouseCapturing(false);
 			}
@@ -99,6 +102,7 @@ public partial class UI : CanvasLayer {
 
 	public void ShowSettingsMenu(bool value, string str) {
 		_settingsMenu.Visible = value;
+		_inSettingsMenu = value;
 		if (str == "") {
 			return;
 		} else if (str == "Main_Menu") {

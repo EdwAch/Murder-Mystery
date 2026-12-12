@@ -39,6 +39,10 @@ public partial class SettingsMenu : MarginContainer {
 		_settingsMenuPredecessorInt = value;
 	}
 
+	public int GetSettingsMenuPredecessorInt() {
+		return _settingsMenuPredecessorInt;
+	}
+
 	private void OnSensitivitySliderValueChanged(double value) {
 		_newSensitivity = BaseSensitivity * ((float)value / 50.0f);
 		if (_playerChosenSensitivity == _newSensitivity || BaseSensitivity == _newSensitivity) {
@@ -59,6 +63,10 @@ public partial class SettingsMenu : MarginContainer {
 			_confirmationText.Text = "You have changed certain settings. Are you sure you want to save these changes?";
 		}
 		_confirmationPopup.Visible = value;
+	}
+
+	public void EmulateBackButtonPressed() {
+		BackButtonPressed();
 	}
 
 	private void BackButtonPressed() {
