@@ -18,7 +18,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=997312398 node_paths=PackedStringArray("_continueButton", "_settingsButton", "_mainMenuButton", "_quitButton", "_mainMenu", "_pauseMenu", "_loadingScreen", "_interactableMessage", "_NPCInteraction", "_settingsMenu")]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=997312398 node_paths=PackedStringArray("_continueButton", "_settingsButton", "_mainMenuButton", "_quitButton", "_mainMenu", "_pauseMenu", "_loadingScreen", "_interactableMessage", "_NPCInteraction", "_settingsMenu", "_jammedMessageContainer", "_jammedMessage")]
 process_mode = 3
 script = ExtResource("1_jxero")
 _continueButton = NodePath("PauseMenu/Panel/MarginContainer2/ContinueButton")
@@ -31,6 +31,8 @@ _loadingScreen = NodePath("LoadingScreen")
 _interactableMessage = NodePath("InteractableMessage")
 _NPCInteraction = NodePath("NPCInteraction")
 _settingsMenu = NodePath("SettingsMenu")
+_jammedMessageContainer = NodePath("JammedMessage")
+_jammedMessage = NodePath("JammedMessage/JammedPrompt")
 
 [node name="MainMenuUI" type="MarginContainer" parent="CanvasLayer" unique_id=570572185 node_paths=PackedStringArray("_newGameButton", "_settingsButton", "_quitButton")]
 anchors_preset = 15
@@ -302,6 +304,29 @@ layout_mode = 2
 theme_override_font_sizes/bold_font_size = 64
 bbcode_enabled = true
 text = "[b]E"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+
+[node name="JammedMessage" type="MarginContainer" parent="CanvasLayer" unique_id=544002242]
+visible = false
+custom_minimum_size = Vector2(200, 100)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 700
+theme_override_constants/margin_top = 700
+theme_override_constants/margin_right = 700
+theme_override_constants/margin_bottom = 280
+
+[node name="JammedPrompt" type="RichTextLabel" parent="CanvasLayer/JammedMessage" unique_id=2074223807]
+layout_mode = 2
+theme_override_font_sizes/bold_font_size = 64
+bbcode_enabled = true
+text = "This door seems to be jammed."
 horizontal_alignment = 1
 vertical_alignment = 1
 resize_font_to_fit = true

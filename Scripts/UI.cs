@@ -16,6 +16,9 @@ public partial class UI : CanvasLayer {
 	[Export] private MarginContainer _interactableMessage;
 	[Export] private MarginContainer _NPCInteraction;
 	[Export] private MarginContainer _settingsMenu;
+	[Export] private MarginContainer _jammedMessageContainer;
+	[Export] private RichTextLabel _jammedMessage;
+	private Tween _tween;
 	private bool _wasAwaitingInteraction = false;
 	private bool _inNPCInteraction = false;
 	private bool _pauseMenuShown = false;
@@ -52,6 +55,19 @@ public partial class UI : CanvasLayer {
 
 	private void PlayerInNPCInteraction(bool inInteraction) {
 		_inNPCInteraction = inInteraction;
+	}
+
+	public void SetJammedMessage(string str) {
+		_jammedMessage.Text = str;
+	}
+
+	public void ShowJammedMessage() {
+		_tween?.Kill();
+		_tween = CreateTween();
+		_tween.TweenProperty(_jammedMessageContainer, "modulate:a", 1, 0);
+		_tween.TweenProperty(_jammedMessageContainer, "visible", true, 0);
+		_tween.TweenProperty(_jammedMessageContainer, "modulate:a", 0, 3);
+		_tween.TweenProperty(_jammedMessageContainer, "visible", false, 0);
 	}
 
 	public void ShowPauseMenu() {

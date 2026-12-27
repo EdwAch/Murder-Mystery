@@ -2,7 +2,7 @@ using Godot;
 using System;
 
 public partial class InteractableObject : StaticBody3D {
-	private enum InteractType { Door, BreakableObject, NPC, KeyItem}
+	private enum InteractType { Door, JammedDoor, OpenableJammedDoor,  BreakableObject, NPC, KeyItem}
 	[Export] private InteractType Type;
 	[Export] private Node3D _objectToBeInteracted;
 	private bool _keyItemGotten = false;
@@ -16,6 +16,18 @@ public partial class InteractableObject : StaticBody3D {
 			case InteractType.Door:
 				if (_objectToBeInteracted is Door door) {
 					door.ChangeDoorState();
+				}
+				break;
+			case InteractType.JammedDoor:
+				if (_objectToBeInteracted is JammedDoor jammedDoor) {
+					UI.Instance.SetJammedMessage("This door seems to be jammed.");
+					UI.Instance.ShowJammedMessage();
+				}
+				break;
+			case InteractType.OpenableJammedDoor:
+				if (_objectToBeInteracted is OpenableJammedDoor OpenableJammedDoor) {
+					UI.Instance.SetJammedMessage("This door seems to be jammed. Maybe a tool can be used to break it open.");
+					UI.Instance.ShowJammedMessage();
 				}
 				break;
 			case InteractType.BreakableObject:

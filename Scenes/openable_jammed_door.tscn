@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://2tbqhby6jtbj"]
+
+[ext_resource type="Script" uid="uid://xblgg0qpxmlx" path="res://Scripts/OpenableJammedDoor.cs" id="1_x887r"]
+[ext_resource type="Script" uid="uid://ccjrdl2vfhqi4" path="res://Scripts/InteractableObject.cs" id="2_c3jul"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_0h3l5"]
+size = Vector3(1, 2, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_80fn0"]
+size = Vector3(1, 2, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nwq0u"]
+size = Vector3(1, 2, 0.2)
+
+[node name="OpenableJammedDoor" type="Node3D" unique_id=2104957710]
+script = ExtResource("1_x887r")
+
+[node name="DoorPart" type="AnimatableBody3D" parent="." unique_id=75438746]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DoorPart" unique_id=1882145475]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+mesh = SubResource("BoxMesh_0h3l5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorPart" unique_id=1043265552]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+shape = SubResource("BoxShape3D_80fn0")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="DoorPart" unique_id=732308887 node_paths=PackedStringArray("_objectToBeInteracted")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+script = ExtResource("2_c3jul")
+Type = 2
+_objectToBeInteracted = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorPart/StaticBody3D2" unique_id=192051487]
+shape = SubResource("BoxShape3D_nwq0u")
