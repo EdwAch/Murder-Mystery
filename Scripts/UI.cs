@@ -21,6 +21,7 @@ public partial class UI : CanvasLayer {
 	private Tween _tween;
 	private bool _wasAwaitingInteraction = false;
 	private bool _inNPCInteraction = false;
+	private bool _jammedMessageWasShown = false;
 	private bool _pauseMenuShown = false;
 	private bool _inMainMenu = true;
 	private bool _inSettingsMenu = false;
@@ -62,12 +63,26 @@ public partial class UI : CanvasLayer {
 	}
 
 	public void ShowJammedMessage() {
+		_jammedMessageWasShown = true;
 		_tween?.Kill();
 		_tween = CreateTween();
 		_tween.TweenProperty(_jammedMessageContainer, "modulate:a", 1, 0);
 		_tween.TweenProperty(_jammedMessageContainer, "visible", true, 0);
 		_tween.TweenProperty(_jammedMessageContainer, "modulate:a", 0, 3);
 		_tween.TweenProperty(_jammedMessageContainer, "visible", false, 0);
+		_tween.TweenCallback(Callable.From(() => {
+			_jammedMessageWasShown = false;
+		}));
+	}
+
+	private void JammedMessageOnPause(bool isPaused) {
+		if (_jammedMessageWasShown && isPaused) {
+			_tween?.Pause();
+			_jammedMessageContainer.Hide();
+		} else if (_jammedMessageWasShown && !isPaused && !_inMainMenu) {
+			_jammedMessageContainer.Show();
+			_tween?.Play();
+		}
 	}
 
 	public void ShowPauseMenu() {
@@ -78,6 +93,7 @@ public partial class UI : CanvasLayer {
 			_wasAwaitingInteraction = false;
 		}
 		_pauseMenuShown = true;
+		JammedMessageOnPause(_pauseMenuShown);
 		EmitSignal(SignalName.GamePaused, true);
 		GetTree().Paused = true;
 	}
@@ -89,6 +105,7 @@ public partial class UI : CanvasLayer {
 	public void HidePauseMenu() {
 		_pauseMenu.Hide();
 		_pauseMenuShown = false;
+		JammedMessageOnPause(_pauseMenuShown);
 		EmitSignal(SignalName.GamePaused, false);
 	}
 

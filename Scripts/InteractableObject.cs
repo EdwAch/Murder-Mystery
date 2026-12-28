@@ -26,8 +26,7 @@ public partial class InteractableObject : StaticBody3D {
 				break;
 			case InteractType.OpenableJammedDoor:
 				if (_objectToBeInteracted is OpenableJammedDoor OpenableJammedDoor) {
-					UI.Instance.SetJammedMessage("This door seems to be jammed. Maybe a tool can be used to break it open.");
-					UI.Instance.ShowJammedMessage();
+					OpenableJammedDoor.OpenJammedDoor();
 				}
 				break;
 			case InteractType.BreakableObject:
