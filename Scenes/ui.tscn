@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://dlrpfp5gl3o13" path="res://Scripts/InteractablePromptKeyGetting.cs" id="4_smcll"]
 [ext_resource type="Script" uid="uid://bhcyrxst2t7o6" path="res://Scripts/SettingsMenu.cs" id="5_q7pk6"]
 [ext_resource type="Script" uid="uid://bxduhiq8ci276" path="res://Scripts/RemapButton.cs" id="6_m78vo"]
+[ext_resource type="Script" uid="uid://dfbwxvn7k58t1" path="res://Scripts/JammedMinigame.cs" id="8_ryf15"]
 
 [node name="UI" type="Control" unique_id=116208112]
 process_mode = 3
@@ -655,3 +656,73 @@ theme_override_constants/margin_bottom = 100
 layout_mode = 2
 theme_override_font_sizes/font_size = 64
 text = "Ok"
+
+[node name="JammedMinigameContainer" type="MarginContainer" parent="CanvasLayer" unique_id=1097714198 node_paths=PackedStringArray("_slidingComponent", "_backgroundColorRect", "_inputBox", "_inputLabel", "_temp")]
+visible = false
+custom_minimum_size = Vector2(720, 80)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("8_ryf15")
+_slidingComponent = NodePath("SlidingContainer/SlidingThing")
+_backgroundColorRect = NodePath("SliderContainer/ColorRect")
+_inputBox = NodePath("InputContainer/InputBox")
+_inputLabel = NodePath("InputContainer/InputLabel")
+_temp = NodePath("Timer")
+
+[node name="SliderContainer" type="MarginContainer" parent="CanvasLayer/JammedMinigameContainer" unique_id=779948596]
+layout_mode = 2
+theme_override_constants/margin_left = 600
+theme_override_constants/margin_top = 500
+theme_override_constants/margin_right = 600
+theme_override_constants/margin_bottom = 500
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/JammedMinigameContainer/SliderContainer" unique_id=356565789]
+custom_minimum_size = Vector2(720, 80)
+custom_maximum_size = Vector2(720, 80)
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="InputContainer" type="MarginContainer" parent="CanvasLayer/JammedMinigameContainer" unique_id=1034774338]
+custom_minimum_size = Vector2(720, 80)
+layout_mode = 2
+theme_override_constants/margin_left = 600
+theme_override_constants/margin_top = 500
+theme_override_constants/margin_right = 1240
+theme_override_constants/margin_bottom = 500
+
+[node name="InputBox" type="ColorRect" parent="CanvasLayer/JammedMinigameContainer/InputContainer" unique_id=413742285]
+custom_minimum_size = Vector2(80, 80)
+custom_maximum_size = Vector2(80, 80)
+layout_mode = 2
+color = Color(0, 0, 1, 1)
+
+[node name="InputLabel" type="RichTextLabel" parent="CanvasLayer/JammedMinigameContainer/InputContainer" unique_id=1493031447]
+custom_minimum_size = Vector2(80, 80)
+custom_maximum_size = Vector2(80, 80)
+layout_mode = 2
+bbcode_enabled = true
+text = "TEST"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+
+[node name="SlidingContainer" type="MarginContainer" parent="CanvasLayer/JammedMinigameContainer" unique_id=1235382390]
+custom_minimum_size = Vector2(10, 80)
+layout_mode = 2
+theme_override_constants/margin_left = 600
+theme_override_constants/margin_top = 500
+theme_override_constants/margin_right = 1310
+theme_override_constants/margin_bottom = 500
+
+[node name="SlidingThing" type="ColorRect" parent="CanvasLayer/JammedMinigameContainer/SlidingContainer" unique_id=1198170225]
+custom_minimum_size = Vector2(10, 80)
+custom_maximum_size = Vector2(10, 80)
+layout_mode = 2
+
+[node name="Timer" type="Timer" parent="CanvasLayer/JammedMinigameContainer" unique_id=2071235454]
+wait_time = 2.0
+one_shot = true
+autostart = true
