@@ -8,10 +8,13 @@ public partial class JammedMinigame : MarginContainer {
 	[Export] private ColorRect _backgroundColorRect;
 	[Export] private ColorRect _inputBox;
 	[Export] private RichTextLabel _inputLabel;
+	[Export] private ColorRect _scoreIndicator;
 	private Tween _movingTween;
 	private Tween _inputTween;
+	private Tween _scoreTween;
 	private int _inputLocationDefault = 640;
 	private int _inputLocation;
+	private int _counter = 0;
 	private string[] _inputStrings = ["Forward", "Backward", "Left", "Right"];
 	private string _inputButton;
 	private Key _forwardInputKey;
@@ -39,7 +42,15 @@ public partial class JammedMinigame : MarginContainer {
 
     public override void _Process(double delta) {
 		if (Input.IsActionJustPressed(_inputButton)) {
-
+			if (_slidingComponent.Position.X >= _inputLocation && _slidingComponent.Position.X <= _inputLocation + 80) {
+				_counter++;
+				ChangeScore(_counter);
+				RandomizeInputLocation();
+				RandomizeInputButton();
+			} else {
+				_counter = 0;
+				ChangeScore(_counter);
+			}
 		}
     }
 
@@ -55,7 +66,7 @@ public partial class JammedMinigame : MarginContainer {
 	}
 
 	private void RandomizeInputLocation() {
-		int offset = (int)GD.RandRange(1.0, 150.0);
+		int offset = GD.RandRange(1, 150);
 		float sign = GD.Randf();
 		if (sign < 0.5f) {
 			offset = -offset;
@@ -85,6 +96,18 @@ public partial class JammedMinigame : MarginContainer {
 			case "Right":
 				_inputLabel.Text = OS.GetKeycodeString(_rightInputKey);
 			break;
+		}
+	}
+
+	private void ChangeScore(int value) {
+		if (value >= 1 && value <= 4) {
+			_scoreTween?.Kill();
+			_scoreTween = CreateTween();
+			_scoreTween.TweenProperty(_scoreIndicator, "anchor_right", value * 0.25, 0.1);
+		} else if (value == 0) {
+			_scoreTween?.Kill();
+			_scoreTween = CreateTween();
+			_scoreTween.TweenProperty(_scoreIndicator, "anchor_right", 0, 0.1);
 		}
 	}
 }

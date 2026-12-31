@@ -215,7 +215,6 @@ theme_override_font_sizes/font_size = 64
 text = "Quit To Desktop"
 
 [node name="TutorialHUD" type="MarginContainer" parent="CanvasLayer" unique_id=1951787528 node_paths=PackedStringArray("_tutorialText", "_loadingBar")]
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -657,8 +656,7 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 64
 text = "Ok"
 
-[node name="JammedMinigameContainer" type="MarginContainer" parent="CanvasLayer" unique_id=1097714198 node_paths=PackedStringArray("_slidingComponent", "_backgroundColorRect", "_inputBox", "_inputLabel", "_temp")]
-visible = false
+[node name="JammedMinigameContainer" type="MarginContainer" parent="CanvasLayer" unique_id=1097714198 node_paths=PackedStringArray("_slidingComponent", "_backgroundColorRect", "_inputBox", "_inputLabel", "_scoreIndicator", "_temp")]
 custom_minimum_size = Vector2(720, 80)
 anchors_preset = 15
 anchor_right = 1.0
@@ -670,6 +668,7 @@ _slidingComponent = NodePath("SlidingContainer/SlidingThing")
 _backgroundColorRect = NodePath("SliderContainer/ColorRect")
 _inputBox = NodePath("InputContainer/InputBox")
 _inputLabel = NodePath("InputContainer/InputLabel")
+_scoreIndicator = NodePath("ScoreContainer/Control/ScoreIndicator")
 _temp = NodePath("Timer")
 
 [node name="SliderContainer" type="MarginContainer" parent="CanvasLayer/JammedMinigameContainer" unique_id=779948596]
@@ -721,6 +720,33 @@ theme_override_constants/margin_bottom = 500
 custom_minimum_size = Vector2(10, 80)
 custom_maximum_size = Vector2(10, 80)
 layout_mode = 2
+
+[node name="ScoreContainer" type="MarginContainer" parent="CanvasLayer/JammedMinigameContainer" unique_id=1771517799]
+layout_mode = 2
+theme_override_constants/margin_left = 600
+theme_override_constants/margin_top = 800
+theme_override_constants/margin_right = 600
+theme_override_constants/margin_bottom = 250
+
+[node name="ScoreBackground" type="ColorRect" parent="CanvasLayer/JammedMinigameContainer/ScoreContainer" unique_id=1970572314]
+custom_minimum_size = Vector2(720, 30)
+custom_maximum_size = Vector2(720, 30)
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Control" type="Control" parent="CanvasLayer/JammedMinigameContainer/ScoreContainer" unique_id=68280114]
+layout_mode = 2
+
+[node name="ScoreIndicator" type="ColorRect" parent="CanvasLayer/JammedMinigameContainer/ScoreContainer/Control" unique_id=1005677325]
+custom_minimum_size = Vector2(5, 20)
+custom_maximum_size = Vector2(700, 20)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 10.0
+offset_top = -10.0
+offset_bottom = 10.0
 
 [node name="Timer" type="Timer" parent="CanvasLayer/JammedMinigameContainer" unique_id=2071235454]
 wait_time = 2.0
