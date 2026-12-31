@@ -8,6 +8,8 @@ public partial class GameManager : Node3D {
 	public delegate void InLobbyEventHandler(bool inLobby);
 	[Signal]
 	public delegate void HasInteractedEventHandler(bool hasInteracted);
+	[Signal]
+	public delegate void MinigameEventHandler(bool inMinigame);
 	[Export] private string[] _levelListUids;
 	private static int _levelNumber = 0;
 	public bool IsInLobby { get; private set; } = true;
@@ -30,5 +32,9 @@ public partial class GameManager : Node3D {
 
 	public void EmitInteractedSignal(bool hasInteracted) {
 		EmitSignal(SignalName.HasInteracted, hasInteracted);
+	}
+
+	public void EmitMinigameSignal(bool inMinigame) {
+		EmitSignal(SignalName.Minigame, inMinigame);
 	}
 }

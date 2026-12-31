@@ -656,7 +656,8 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 64
 text = "Ok"
 
-[node name="JammedMinigameContainer" type="MarginContainer" parent="CanvasLayer" unique_id=1097714198 node_paths=PackedStringArray("_slidingComponent", "_backgroundColorRect", "_inputBox", "_inputLabel", "_scoreIndicator", "_temp")]
+[node name="JammedMinigameContainer" type="MarginContainer" parent="CanvasLayer" unique_id=1097714198 node_paths=PackedStringArray("_slidingComponent", "_backgroundColorRect", "_inputBox", "_inputLabel", "_scoreIndicator", "_cooldownTimer")]
+visible = false
 custom_minimum_size = Vector2(720, 80)
 anchors_preset = 15
 anchor_right = 1.0
@@ -669,7 +670,7 @@ _backgroundColorRect = NodePath("SliderContainer/ColorRect")
 _inputBox = NodePath("InputContainer/InputBox")
 _inputLabel = NodePath("InputContainer/InputLabel")
 _scoreIndicator = NodePath("ScoreContainer/Control/ScoreIndicator")
-_temp = NodePath("Timer")
+_cooldownTimer = NodePath("CooldownTimer")
 
 [node name="SliderContainer" type="MarginContainer" parent="CanvasLayer/JammedMinigameContainer" unique_id=779948596]
 layout_mode = 2
@@ -748,7 +749,6 @@ offset_left = 10.0
 offset_top = -10.0
 offset_bottom = 10.0
 
-[node name="Timer" type="Timer" parent="CanvasLayer/JammedMinigameContainer" unique_id=2071235454]
-wait_time = 2.0
+[node name="CooldownTimer" type="Timer" parent="CanvasLayer/JammedMinigameContainer" unique_id=587241334]
+wait_time = 0.5
 one_shot = true
-autostart = true

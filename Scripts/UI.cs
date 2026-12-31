@@ -148,14 +148,14 @@ public partial class UI : CanvasLayer {
 	private void ContinueButtonPressed() {
 		HidePauseMenu();
 		GetTree().Paused = false;
-		PlayerController.Instance.ChangeMouseCapturing(true);
+		//PlayerController.Instance.ChangeMouseCapturing(true);
 		if (_wasAwaitingInteraction) {
 			ShowInteractableMessage();
 		} else if(!_wasAwaitingInteraction && !_inNPCInteraction) {
 			HideInteractableMessage();
 		} else if(!_wasAwaitingInteraction && _inNPCInteraction) {
 			HideInteractableMessage();
-			PlayerController.Instance.ChangeMouseCapturing(false);
+			//PlayerController.Instance.ChangeMouseCapturing(false);
 		}
 	}
 

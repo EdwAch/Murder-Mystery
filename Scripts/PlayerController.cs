@@ -13,10 +13,20 @@ public partial class PlayerController : CharacterBody3D {
 	[Export] private RayCast3D _interactionRay;
 	private bool _disableMovementInput = false;
 	private bool _disableCameraZooming = false;
+	private bool _inMinigame = false;
+	private bool _inInteraction = false;
 	private InteractableObject _previousInteractable;
 	public override void _Ready() {
 		LevelManager.Instance.RegisterPlayer(this);
+		CallDeferred(MethodName.SubscribeToSignals);
 		Instance = this;
+		KeyItemChecklist.Instance.AddKeyItem(KeyItemChecklist.KeyItems.Lockpick);
+	}
+
+	private void SubscribeToSignals() {
+		GameManager.Instance.Minigame += InMinigame;
+		UI.Instance.GamePaused += OnGamePaused;
+		NPCInteraction.Instance.InNPCInteraction += PlayerInNPCInteraction;
 	}
 
 
@@ -54,6 +64,29 @@ public partial class PlayerController : CharacterBody3D {
 			} else {
 				ZoomCamera(_defaultCameraFOV);
 			}
+		}
+	}
+
+	private void InMinigame(bool inMinigame) {
+		_inMinigame = inMinigame;
+		DisableMovementInput(inMinigame);
+		DisableCameraZooming(inMinigame);
+		ChangeMouseCapturing(!inMinigame);
+	}
+
+	private void PlayerInNPCInteraction(bool inInteraction) {
+		_inInteraction = inInteraction;
+	}
+
+	private void OnGamePaused(bool isPaused) {
+		if (_inMinigame) {
+			DisableMovementInput(_inMinigame);
+			DisableCameraZooming(_inMinigame);
+			ChangeMouseCapturing(!_inMinigame);
+		} else if (_inInteraction) {
+			ChangeMouseCapturing(!_inInteraction);
+		} else {
+			ChangeMouseCapturing(!isPaused);
 		}
 	}
 

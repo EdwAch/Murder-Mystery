@@ -4,7 +4,7 @@ using System.Collections.Generic;
 
 public partial class KeyItemChecklist : Node {
 	public static KeyItemChecklist Instance { get; private set; }
-	public enum KeyItems { temp}
+	public enum KeyItems { Lockpick}
 	private HashSet<KeyItems> _keyItems = new();
 	public override void _Ready() {
 		Instance = this;

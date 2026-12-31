@@ -9,10 +9,10 @@ public partial class JammedMinigame : MarginContainer {
 	[Export] private ColorRect _inputBox;
 	[Export] private RichTextLabel _inputLabel;
 	[Export] private ColorRect _scoreIndicator;
+	[Export] private Timer _cooldownTimer;
 	private Tween _movingTween;
 	private Tween _inputTween;
 	private Tween _scoreTween;
-	private int _inputLocationDefault = 640;
 	private int _inputLocation;
 	private int _counter = 0;
 	private string[] _inputStrings = ["Forward", "Backward", "Left", "Right"];
@@ -21,38 +21,70 @@ public partial class JammedMinigame : MarginContainer {
 	private Key _backwardInputKey;
 	private Key _leftInputKey;
 	private Key _rightInputKey;
-	[Export] private Timer _temp;
+	private bool _minigameActive = false;
+	private bool _cooldownActive = false;
+	private const int _INPUTLOCATIONDEFAULT = 640;
+	private const int _SLIDINGCOMPONENTDEFAULT = 600;
 
 	public override void _Ready() {
 		Instance = this;
-		_temp.Timeout += OnTimerTimeout;
+		CallDeferred(MethodName.SubscribeToSignals);
+		_cooldownTimer.Timeout += CooldownTimerTimeout;
 		_forwardInputKey = DisplayServer.KeyboardGetKeycodeFromPhysical(Key.W);
 		_backwardInputKey = DisplayServer.KeyboardGetKeycodeFromPhysical(Key.S);
 		_leftInputKey = DisplayServer.KeyboardGetKeycodeFromPhysical(Key.A);
 		_rightInputKey = DisplayServer.KeyboardGetKeycodeFromPhysical(Key.D);
-		RandomizeInputLocation();
-		RandomizeInputButton();
 	}
 
-	private void OnTimerTimeout() {
-		StartSlidingComponent();
-		RandomizeInputLocation();
-		RandomizeInputButton();
+	private void CooldownTimerTimeout() {
+		_cooldownActive = false;
+	}
+
+	private void SubscribeToSignals() {
+		UI.Instance.GamePaused += OnGamePaused;
 	}
 
     public override void _Process(double delta) {
-		if (Input.IsActionJustPressed(_inputButton)) {
+		if (!_minigameActive) {return;}
+
+		if (Input.IsActionJustPressed(_inputButton) && !_cooldownActive) {
 			if (_slidingComponent.Position.X >= _inputLocation && _slidingComponent.Position.X <= _inputLocation + 80) {
 				_counter++;
 				ChangeScore(_counter);
 				RandomizeInputLocation();
 				RandomizeInputButton();
+				_cooldownTimer.Start();
 			} else {
 				_counter = 0;
 				ChangeScore(_counter);
 			}
 		}
     }
+
+	private void OnGamePaused(bool isPaused) {
+		if (!_minigameActive) {
+			return;
+		} else {
+			SilentShowJammedMinigame(!isPaused);
+			PlayerController.Instance.ChangeMouseCapturing(isPaused);
+		}
+	}
+
+
+	public void ShowJammedMinigame(bool value) {
+		if (value) {
+			RandomizeInputLocation();
+			RandomizeInputButton();
+			StartSlidingComponent();
+		}
+		_minigameActive = value;
+		this.Visible = value;
+		GameManager.Instance.EmitMinigameSignal(value);
+	}
+
+	private void SilentShowJammedMinigame(bool value) {
+		this.Visible = value;
+	}
 
 	private float GetBackgroundSizeX() {
 		return _backgroundColorRect.Size.X;
@@ -61,8 +93,8 @@ public partial class JammedMinigame : MarginContainer {
 	private void StartSlidingComponent() {
 		_movingTween?.Kill();
 		_movingTween = CreateTween().SetLoops();
-		_movingTween.TweenProperty(_slidingComponent, "position:x", _slidingComponent.Position.X + GetBackgroundSizeX()- 10f, 5);
-		_movingTween.TweenProperty(_slidingComponent, "position:x", _slidingComponent.Position.X, 5);
+		_movingTween.TweenProperty(_slidingComponent, "position:x", _SLIDINGCOMPONENTDEFAULT + GetBackgroundSizeX()- 10f, 5);
+		_movingTween.TweenProperty(_slidingComponent, "position:x", _SLIDINGCOMPONENTDEFAULT, 5);
 	}
 
 	private void RandomizeInputLocation() {
@@ -71,11 +103,11 @@ public partial class JammedMinigame : MarginContainer {
 		if (sign < 0.5f) {
 			offset = -offset;
 		}
-		_inputLocation = _inputLocationDefault + (int)(GetBackgroundSizeX()/2) + offset;
+		_inputLocation = _INPUTLOCATIONDEFAULT + (int)(GetBackgroundSizeX()/2) + offset;
 		_inputTween?.Kill();
 		_inputTween = CreateTween();
-		_inputTween.TweenProperty(_inputBox, "position:x", _inputLocationDefault, 0);
-		_inputTween.TweenProperty(_inputLabel, "position:x", _inputLocationDefault, 0);
+		_inputTween.TweenProperty(_inputBox, "position:x", _INPUTLOCATIONDEFAULT, 0);
+		_inputTween.TweenProperty(_inputLabel, "position:x", _INPUTLOCATIONDEFAULT, 0);
 		_inputTween.TweenProperty(_inputBox, "position:x", _inputLocation, 0);
 		_inputTween.TweenProperty(_inputLabel, "position:x", _inputLocation, 0);
 	}

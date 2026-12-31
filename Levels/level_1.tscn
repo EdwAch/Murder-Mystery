@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://c0kxj7t3il721" path="res://Scripts/KeyItem.cs" id="2_3mhv4"]
 [ext_resource type="Script" uid="uid://ccjrdl2vfhqi4" path="res://Scripts/InteractableObject.cs" id="2_dilhk"]
 [ext_resource type="PackedScene" uid="uid://dlu38fk7unlmp" path="res://Scenes/npc.tscn" id="4_rf6l5"]
-[ext_resource type="PackedScene" uid="uid://hfdfy1bo8qmq" path="res://Scenes/jammed_door.tscn" id="5_syshm"]
+[ext_resource type="Script" uid="uid://cs0wm1f1t81b3" path="res://Scripts/JammedDoor.cs" id="5_rfktq"]
 [ext_resource type="PackedScene" uid="uid://2tbqhby6jtbj" path="res://Scenes/openable_jammed_door.tscn" id="6_rfktq"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_80fn0"]
@@ -18,6 +18,15 @@ size = Vector3(20, 1, 20)
 [sub_resource type="BoxMesh" id="BoxMesh_xoyoh"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_0h3l5"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_0urlm"]
+size = Vector3(1, 2, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_77x7w"]
+size = Vector3(1, 2, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_732o6"]
+size = Vector3(1, 2, 0.2)
 
 [node name="Node3D" type="Node3D" unique_id=1097642956]
 script = ExtResource("1_n0qsc")
@@ -70,8 +79,35 @@ mesh = SubResource("BoxMesh_0h3l5")
 [node name="NPC" parent="." unique_id=1005443460 instance=ExtResource("4_rf6l5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3407736, 1.4999998, 0.10422468)
 
-[node name="JammedDoor" parent="." unique_id=1843763930 instance=ExtResource("5_syshm")]
+[node name="NPCBody" parent="NPC" index="0" unique_id=1424462554]
+Type = 4
+
+[node name="JammedDoor" type="Node3D" parent="." unique_id=1843763930]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.339199, 1.5, -0.41000175)
+script = ExtResource("5_rfktq")
+
+[node name="DoorPart" type="AnimatableBody3D" parent="JammedDoor" unique_id=32436681]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="JammedDoor/DoorPart" unique_id=1386474262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+mesh = SubResource("BoxMesh_0urlm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="JammedDoor/DoorPart" unique_id=1070417034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+shape = SubResource("BoxShape3D_77x7w")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="JammedDoor/DoorPart" unique_id=1867177507 node_paths=PackedStringArray("_objectToBeInteracted")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+script = ExtResource("2_dilhk")
+Type = 1
+_objectToBeInteracted = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="JammedDoor/DoorPart/StaticBody3D2" unique_id=1325688069]
+shape = SubResource("BoxShape3D_732o6")
 
 [node name="OpenableJammedDoor" parent="." unique_id=2104957710 instance=ExtResource("6_rfktq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.550934, 1.4999998, -0.36886203)
+
+[editable path="NPC"]
+[editable path="OpenableJammedDoor"]

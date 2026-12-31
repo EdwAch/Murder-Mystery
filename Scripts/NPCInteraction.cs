@@ -31,9 +31,13 @@ public partial class NPCInteraction : MarginContainer {
 		EmitSignal(SignalName.InNPCInteraction, false);
 	}
 
+	private void SilentHideNPCInteraction() {
+		this.Hide();
+	}
+
 	private void OnGamePaused(bool isPaused) {
 		if (isPaused && _inInteraction) {
-			HideNPCInteraction();
+			SilentHideNPCInteraction();
 			_wasInteracting = true;
 		} else if (!isPaused && _wasInteracting) {
 			ShowNPCInteraction();
