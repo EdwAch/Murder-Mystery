@@ -10,6 +10,7 @@ public partial class JammedMinigame : MarginContainer {
 	[Export] private RichTextLabel _inputLabel;
 	[Export] private ColorRect _scoreIndicator;
 	[Export] private Timer _cooldownTimer;
+	[Export] private Timer _unjammedTimer;
 	private Tween _movingTween;
 	private Tween _inputTween;
 	private Tween _scoreTween;
@@ -23,6 +24,7 @@ public partial class JammedMinigame : MarginContainer {
 	private Key _rightInputKey;
 	private bool _minigameActive = false;
 	private bool _cooldownActive = false;
+	private bool _doorUnjammed = false;
 	private const int _INPUTLOCATIONDEFAULT = 640;
 	private const int _SLIDINGCOMPONENTDEFAULT = 600;
 
@@ -30,6 +32,7 @@ public partial class JammedMinigame : MarginContainer {
 		Instance = this;
 		CallDeferred(MethodName.SubscribeToSignals);
 		_cooldownTimer.Timeout += CooldownTimerTimeout;
+		_unjammedTimer.Timeout += UnjammedTimerTimeout;
 		_forwardInputKey = DisplayServer.KeyboardGetKeycodeFromPhysical(Key.W);
 		_backwardInputKey = DisplayServer.KeyboardGetKeycodeFromPhysical(Key.S);
 		_leftInputKey = DisplayServer.KeyboardGetKeycodeFromPhysical(Key.A);
@@ -38,6 +41,11 @@ public partial class JammedMinigame : MarginContainer {
 
 	private void CooldownTimerTimeout() {
 		_cooldownActive = false;
+	}
+
+	private void UnjammedTimerTimeout() {
+		ChangeDoorUnjammedBool(false);
+		_counter = 0;
 	}
 
 	private void SubscribeToSignals() {
@@ -66,7 +74,12 @@ public partial class JammedMinigame : MarginContainer {
 			return;
 		} else {
 			SilentShowJammedMinigame(!isPaused);
-			PlayerController.Instance.ChangeMouseCapturing(isPaused);
+			if (isPaused) {
+				_movingTween.Pause();
+			} else {
+				_movingTween.Play();
+				ChangeInputLocation();
+			}
 		}
 	}
 
@@ -76,6 +89,8 @@ public partial class JammedMinigame : MarginContainer {
 			RandomizeInputLocation();
 			RandomizeInputButton();
 			StartSlidingComponent();
+		} else {
+			_movingTween?.Kill();
 		}
 		_minigameActive = value;
 		this.Visible = value;
@@ -93,8 +108,15 @@ public partial class JammedMinigame : MarginContainer {
 	private void StartSlidingComponent() {
 		_movingTween?.Kill();
 		_movingTween = CreateTween().SetLoops();
-		_movingTween.TweenProperty(_slidingComponent, "position:x", _SLIDINGCOMPONENTDEFAULT + GetBackgroundSizeX()- 10f, 5);
-		_movingTween.TweenProperty(_slidingComponent, "position:x", _SLIDINGCOMPONENTDEFAULT, 5);
+		_movingTween.TweenProperty(_slidingComponent, "position:x", _SLIDINGCOMPONENTDEFAULT + GetBackgroundSizeX()- 10f, 4);
+		_movingTween.TweenProperty(_slidingComponent, "position:x", _SLIDINGCOMPONENTDEFAULT, 4);
+	}
+
+	private void ChangeInputLocation() {
+		_inputTween?.Kill();
+		_inputTween = CreateTween();
+		_inputTween.TweenProperty(_inputBox, "position:x", _inputLocation, 0);
+		_inputTween.TweenProperty(_inputLabel, "position:x", _inputLocation, 0);
 	}
 
 	private void RandomizeInputLocation() {
@@ -106,8 +128,6 @@ public partial class JammedMinigame : MarginContainer {
 		_inputLocation = _INPUTLOCATIONDEFAULT + (int)(GetBackgroundSizeX()/2) + offset;
 		_inputTween?.Kill();
 		_inputTween = CreateTween();
-		_inputTween.TweenProperty(_inputBox, "position:x", _INPUTLOCATIONDEFAULT, 0);
-		_inputTween.TweenProperty(_inputLabel, "position:x", _INPUTLOCATIONDEFAULT, 0);
 		_inputTween.TweenProperty(_inputBox, "position:x", _inputLocation, 0);
 		_inputTween.TweenProperty(_inputLabel, "position:x", _inputLocation, 0);
 	}
@@ -136,10 +156,23 @@ public partial class JammedMinigame : MarginContainer {
 			_scoreTween?.Kill();
 			_scoreTween = CreateTween();
 			_scoreTween.TweenProperty(_scoreIndicator, "anchor_right", value * 0.25, 0.1);
+			if (value == 4) {
+				ChangeScore(0);
+				ChangeDoorUnjammedBool(true);
+				ShowJammedMinigame(false);
+			}
 		} else if (value == 0) {
 			_scoreTween?.Kill();
 			_scoreTween = CreateTween();
 			_scoreTween.TweenProperty(_scoreIndicator, "anchor_right", 0, 0.1);
 		}
+	}
+
+	private void ChangeDoorUnjammedBool(bool value) {
+		_doorUnjammed = value;
+	}
+	public bool DoorUnjammed() {
+		_unjammedTimer.Start();
+		return _doorUnjammed;
 	}
 }
